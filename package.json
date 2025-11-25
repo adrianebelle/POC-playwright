@@ -1,0 +1,14 @@
+{
+  "name": "poc-playwright",
+  "version": "1.0.0",
+  "main": "index.js",
+  "author": "Adriane Belle <adriane.belle@gmail.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.10.1"
+  },
+  "scripts": {
+    "test": "playwright test"
+  }
+}
