@@ -6,19 +6,19 @@ import { LoginPage } from '../support/pages/loginPage'
 test.describe.configure({ mode: 'serial' })
 
 test.describe('Testar a compra de um produto no soucedemo', () => {
-    // VARIÁVEIS DE ESTADO DO NAVEGADOR (Globalmente visíveis)
+    // Variáveis de estado (Globalmente visíveis)
+     
     let page: Page
-    let context: BrowserContext; // Para gerenciar a sessão
+    let context: BrowserContext //BrowserContext para construir o ambiente de teste (a sessão) ou janela de navegaçao, já que estou usando beforeAll
     let loginPage: LoginPage
     let productPage: ProductPage
     // Constantes de produto e preço
     const produto = 'Sauce Labs Backpack'
     const precoProduto = '$29.99'
 
-    // test('Deve realizar o login', async ({ page }) => {
     test.beforeAll(async ({ browser }) => {
-        context = await browser.newContext()
-        page = await context.newPage()
+        context = await browser.newContext() //aplica configurações que afetam a sessão inteira
+        page = await context.newPage() //cria o Page (a aba) a partir desse ambiente configurado(BrowserContext).
         //Inicialização das variáveis
         loginPage = new LoginPage(page)
         productPage = new ProductPage(page)
@@ -51,7 +51,6 @@ test.describe('Testar a compra de um produto no soucedemo', () => {
         await expect(page.getByText('Your Cart')).toBeVisible()
         await expect(page.getByText(produto)).toBeVisible()
         await expect(page.locator('#shopping_cart_container')).toContainText('1')
-
     })
 
     test('Deve fazer o checkout', async () => {
@@ -76,7 +75,7 @@ test.describe('Testar a compra de um produto no soucedemo', () => {
         await expect(page.getByText(produto)).toBeVisible()
     })
 
-    test.only('Remover produto do carrinho de compras', async () => {
+    test('Remover produto do carrinho de compras', async () => {
         await productPage.selecionarProduto(produto)
         await productPage.adicionarProdutoAoCarrinho()
         await expect(page.locator('#shopping_cart_container')).toContainText('1')
@@ -84,5 +83,4 @@ test.describe('Testar a compra de um produto no soucedemo', () => {
         await expect(page.locator('#shopping_cart_container')).toContainText('')
         await expect(page.getByText('Add to cart')).toBeVisible()
     })
-
 })
