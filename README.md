@@ -31,5 +31,18 @@ O projeto utiliza o padrão **Page Object Model (POM)** para organização e man
 - Retornar à página inicial
 - Remover produto do carrinho
 
-## Instalação
-Executar **yarn install**
+# Instalar dependências
+    Executar **yarn install**
+
+# Executar todos os testes
+    **yarn test**
+
+## 📌 Principais Conceitos Aplicados
+- **Page Object Model (POM)**: Separação de responsabilidades entre páginas e testes
+- **Locators**: Utilização de seletores robustos para interação com elementos
+- **Assertions**: Validações com `expect` do Playwright
+- **beforeEach/beforeAll**: Configuração de pré-condições dos testes
+- **Serial Mode**: Execução sequencial de testes mantendo o estado da sessão
+- **BrowserContext**: Gerenciamento de contexto e sessões de navegação
+## 👤 Autor
+**Adriane Belle**
